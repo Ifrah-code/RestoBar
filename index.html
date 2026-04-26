@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESTO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E8272A;
+            --dark: #1a1a1a;
+            --light-bg: #faf9f7;
+            --grey: #6b6b6b;
+            --border: #e8e4df;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; text-decoration: none; list-style: none; }
+
+        body { font-family: 'DM Sans', sans-serif; background: var(--light-bg); color: var(--dark); overflow-x: hidden; }
+
+        /* ── NAV ── */
+        .nav {
+            position: sticky; top: 0; z-index: 100;
+            background: #fff;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 5%;
+            height: 68px;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+        }
+        .nav-logo { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 800; letter-spacing: 3px; color: var(--dark); text-decoration: none; }
+        .nav-logo span { color: var(--red); }
+        .nav-links { display: flex; align-items: center; gap: 32px; }
+        .nav-links li a, .nav-links li { font-size: 14px; font-weight: 500; color: var(--grey); cursor: pointer; transition: color .2s; letter-spacing: .5px; text-decoration: none; display: block; }
+        .nav-links li:hover a, .nav-links li a:hover { color: var(--red); }
+        .nav-links .active { color: var(--dark); font-weight: 600; }
+        .hamburger { display: none; font-size: 22px; cursor: pointer; color: var(--dark); }
+        .mobile-menu { display: none; flex-direction: column; background: #fff; padding: 20px 5%; gap: 16px; border-bottom: 1px solid var(--border); }
+        .mobile-menu li a { font-size: 15px; color: var(--grey); padding: 4px 0; cursor: pointer; text-decoration: none; display: block; }
+        .mobile-menu li a:hover { color: var(--red); }
+        .mobile-menu.open { display: flex; }
+        .special-link { display: flex; align-items: center; gap: 6px; }
+        html { scroll-behavior: smooth; }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: calc(100vh - 68px);
+            background: #fff;
+            display: grid; grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 60px 8%;
+            gap: 40px;
+        }
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 68px);
+            font-weight: 800; line-height: 1.1;
+            color: var(--dark); margin-bottom: 20px;
+        }
+        .hero-text h1 span { color: var(--red); }
+        .hero-text p { font-size: 16px; color: var(--grey); margin-bottom: 36px; line-height: 1.7; max-width: 420px; }
+        .hero-btns { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--red); color: #fff;
+            border: none; padding: 14px 32px;
+            border-radius: 50px; font-size: 15px; font-weight: 600;
+            cursor: pointer; transition: all .3s; letter-spacing: .5px;
+        }
+        .btn-primary:hover { background: #c41f22; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,39,42,.3); }
+        a > .btn-primary { display: inline-block; }
+        .play-btn { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--dark); cursor: pointer; text-decoration: none; }
+        .play-btn:hover { color: var(--red); }
+        .play-icon { width: 44px; height: 44px; background: var(--dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; transition: all .3s; }
+        .play-btn:hover .play-icon { background: var(--red); }
+        .hero-badges { display: flex; gap: 32px; margin-top: 48px; flex-wrap: wrap; }
+        .badge { display: flex; align-items: center; gap: 10px; }
+        .badge-icon { width: 42px; height: 42px; background: var(--light-bg); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--red); font-size: 18px; }
+        .badge-text h5 { font-size: 13px; font-weight: 600; color: var(--dark); }
+        .badge-text p { font-size: 12px; color: var(--grey); }
+        .hero-image { position: relative; }
+        .hero-image img { width: 100%; max-height: 520px; object-fit: cover; border-radius: 24px; display: block; }
+        .hero-image::before {
+            content: ''; position: absolute;
+            top: -16px; right: -16px;
+            width: 100%; height: 100%;
+            border: 2px solid var(--red); border-radius: 24px; z-index: -1;
+        }
+
+        /* ── ABOUT ── */
+        .about {
+            padding: 100px 8%;
+            display: grid; grid-template-columns: 1fr 1fr;
+            align-items: center; gap: 60px;
+            background: var(--light-bg);
+        }
+        .about-img { position: relative; }
+        .about-img img { width: 100%; max-height: 520px; object-fit: cover; border-radius: 20px; }
+        .about-img .tag {
+            position: absolute; bottom: 24px; left: 24px;
+            background: var(--red); color: #fff;
+            padding: 10px 20px; border-radius: 50px;
+            font-size: 13px; font-weight: 600; letter-spacing: .5px;
+        }
+        .section-tag { font-size: 13px; font-weight: 600; color: var(--red); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 48px); font-weight: 800; line-height: 1.2; margin-bottom: 20px; }
+        .section-text { font-size: 15px; color: var(--grey); line-height: 1.8; margin-bottom: 32px; }
+        .recipe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+        .recipe-card { text-align: center; }
+        .recipe-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; margin-bottom: 10px; }
+        .recipe-card p { font-size: 13px; font-weight: 600; color: var(--red); }
+
+        /* ── SPECIALS ── */
+        .specials { padding: 100px 8%; background: #fff; }
+        .specials-header { text-align: center; margin-bottom: 64px; }
+        .dish-row { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-bottom: 80px; }
+        .dish-row.reverse { direction: rtl; }
+        .dish-row.reverse > * { direction: ltr; }
+        .dish-num { font-family: 'Playfair Display', serif; font-size: 80px; font-weight: 800; color: var(--border); line-height: 1; margin-bottom: -10px; }
+        .dish-info h2 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 3vw, 40px); margin-bottom: 8px; }
+        .dish-info h2 span { color: var(--red); }
+        .dish-info p { font-size: 15px; color: var(--grey); line-height: 1.8; margin-bottom: 20px; }
+        .dish-price { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--dark); margin-bottom: 24px; }
+        .dish-img { border-radius: 20px; overflow: hidden; }
+        .dish-img img { width: 100%; max-height: 400px; object-fit: cover; border-radius: 20px; transition: transform .5s; }
+        .dish-img:hover img { transform: scale(1.04); }
+
+        /* ── MENU ── */
+        .menu-section { padding: 100px 8%; background: var(--light-bg); }
+        .menu-header { text-align: center; margin-bottom: 48px; }
+        .menu-tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 48px; flex-wrap: wrap; }
+        .tab { padding: 10px 28px; border-radius: 50px; border: 1.5px solid var(--border); font-size: 14px; font-weight: 500; cursor: pointer; transition: all .2s; color: var(--grey); background: #fff; }
+        .tab.active, .tab:hover { background: var(--red); color: #fff; border-color: var(--red); }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .menu-card {
+            background: #fff; border-radius: 20px; overflow: hidden;
+            border: 1px solid var(--border); transition: all .3s;
+        }
+        .menu-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,.1); }
+        .menu-card img { width: 100%; height: 180px; object-fit: cover; }
+        .menu-card-body { padding: 16px 20px; display: flex; justify-content: space-between; align-items: flex-start; }
+        .menu-card-body h4 { font-size: 16px; font-weight: 600; color: var(--dark); }
+        .menu-card-body p { font-size: 13px; color: var(--grey); margin-top: 4px; }
+        .menu-price { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--red); white-space: nowrap; }
+
+        /* ── TESTIMONIAL ── */
+        .testimonial {
+            padding: 120px 8%;
+            background-image: url(./assets/assets/eggs.jpeg);
+            background-size: cover; background-position: center;
+            position: relative;
+        }
+        .testimonial::before { content: ''; position: absolute; inset: 0; background: rgba(20,10,5,.72); }
+        .testimonial-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; text-align: center; }
+        .testimonial-inner .quote { font-family: 'Playfair Display', serif; font-size: 100px; line-height: .8; color: var(--red); }
+        .testimonial-inner p { font-size: clamp(16px, 2vw, 22px); color: #fff; font-weight: 300; line-height: 1.8; margin: 20px 0 36px; }
+        .testimonial-inner h4 { color: var(--red); font-size: 16px; font-weight: 700; }
+        .testimonial-inner span { color: rgba(255,255,255,.6); font-size: 14px; }
+
+        /* ── TEAM ── */
+        .team { padding: 100px 8%; background: #fff; }
+        .team-header { text-align: center; margin-bottom: 56px; }
+        .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .team-card { border-radius: 20px; overflow: hidden; position: relative; }
+        .team-card img { width: 100%; height: 380px; object-fit: cover; display: block; transition: transform .5s; }
+        .team-card:hover img { transform: scale(1.05); }
+        .team-card .overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,.7));
+            padding: 24px; color: #fff; opacity: 0; transition: opacity .3s;
+        }
+        .team-card:hover .overlay { opacity: 1; }
+        .team-card .overlay h4 { font-family: 'Playfair Display', serif; font-size: 18px; }
+        .team-card .overlay p { font-size: 13px; color: rgba(255,255,255,.8); }
+
+        /* ── BOOKING ── */
+        .booking-section {
+            background-image: url(./assets/assets/girl\ 1.jpeg);
+            background-size: cover; background-position: center;
+            padding: 80px 8%; display: flex; justify-content: flex-start;
+        }
+        .booking-form {
+            background: #fff; border-radius: 24px;
+            padding: 48px 40px; width: 100%; max-width: 440px;
+            box-shadow: 0 24px 80px rgba(0,0,0,.2);
+        }
+        .booking-form h2 { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 800; text-align: center; margin-bottom: 32px; }
+        .booking-form h2 span { color: var(--red); }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { font-size: 12px; font-weight: 600; color: var(--grey); letter-spacing: .5px; text-transform: uppercase; display: block; margin-bottom: 6px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 12px 16px;
+            border: 1.5px solid var(--border); border-radius: 12px;
+            font-size: 14px; font-family: 'DM Sans', sans-serif;
+            color: var(--dark); background: var(--light-bg);
+            transition: border-color .2s; outline: none;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: var(--red); background: #fff; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .booking-form .btn-primary { width: 100%; margin-top: 8px; font-size: 16px; padding: 16px; }
+
+        /* ── FOOTER ── */
+        .footer { background: var(--dark); color: #fff; padding: 64px 8% 32px; }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.5fr; gap: 48px; margin-bottom: 48px; }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 800; letter-spacing: 3px; margin-bottom: 16px; }
+        .footer-logo span { color: var(--red); }
+        .footer p { font-size: 14px; color: rgba(255,255,255,.55); line-height: 1.8; }
+        .footer h3 { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 20px; }
+        .hours-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+        .hours-list li { font-size: 13px; color: rgba(255,255,255,.55); padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+        .footer-form input {
+            width: 100%; padding: 12px 16px;
+            background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+            border-radius: 10px; color: #fff; font-size: 14px; font-family: 'DM Sans', sans-serif;
+            margin-bottom: 12px; outline: none;
+        }
+        .footer-form input::placeholder { color: rgba(255,255,255,.4); }
+        .footer-form .btn-primary { width: 100%; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; gap: 16px; }
+        .social-links { display: flex; gap: 12px; }
+        .social-links a { width: 38px; height: 38px; background: rgba(255,255,255,.08); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.6); font-size: 15px; transition: all .2s; }
+        .social-links a:hover { background: var(--red); color: #fff; }
+        .copyright { font-size: 13px; color: rgba(255,255,255,.4); }
+        .copyright i { color: var(--red); font-style: normal; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; padding: 60px 6%; text-align: center; }
+            .hero-text h1 { margin: 0 auto 20px; }
+            .hero-text p { margin: 0 auto 36px; }
+            .hero-btns { justify-content: center; }
+            .hero-badges { justify-content: center; }
+            .hero-image::before { display: none; }
+            .about { grid-template-columns: 1fr; }
+            .dish-row { grid-template-columns: 1fr; }
+            .dish-row.reverse { direction: ltr; }
+            .team-grid { grid-template-columns: 1fr 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .footer-grid > :first-child { grid-column: 1 / -1; }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .hero { padding: 40px 5%; gap: 32px; }
+            .about, .specials, .menu-section, .team, .booking-section, .testimonial { padding: 64px 5%; }
+            .recipe-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .team-grid { grid-template-columns: 1fr; }
+            .team-card img { height: 260px; }
+            .booking-form { padding: 32px 24px; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .dish-num { font-size: 56px; }
+        }
+
+        @media (max-width: 380px) {
+            .hero-text h1 { font-size: 30px; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .hero-badges { flex-direction: column; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+    <a href="#home" class="nav-logo">RE<span>S</span>TO</a>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#specials" class="special-link">Special Dishes <i class="fa-solid fa-caret-down" style="font-size:11px; margin-left:4px;"></i></a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#reservation">Reservation</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
+</nav>
+<ul class="mobile-menu" id="mobileMenu">
+    <li><a href="#home" onclick="toggleMenu()">Home</a></li>
+    <li><a href="#about" onclick="toggleMenu()">About</a></li>
+    <li><a href="#specials" onclick="toggleMenu()">Special Dishes</a></li>
+    <li><a href="#menu" onclick="toggleMenu()">Menu</a></li>
+    <li><a href="#team" onclick="toggleMenu()">Team</a></li>
+    <li><a href="#reservation" onclick="toggleMenu()">Reservation</a></li>
+</ul>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-text">
+        <h1>We Love <span>Delicious</span><br>Foods!</h1>
+        <p>Experience culinary excellence with fresh, locally sourced ingredients crafted into unforgettable meals.</p>
+        <div class="hero-btns">
+            <a href="#menu"><button class="btn-primary">Explore Menu</button></a>
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="play-btn">
+                <div class="play-icon"><i class="fa-solid fa-play"></i></div>
+                Play Video
+            </a>
+        </div>
+        <div class="hero-badges">
+            <div class="badge">
+                <div class="badge-icon"><i class="fa-solid fa-rocket"></i></div>
+                <div class="badge-text"><h5>Fresh Delivery</h5><p>Same day</p></div>
+            </div>
+            <div class="badge">
+                <div class="badge-icon"><i class="fa-solid fa-leaf"></i></div>
+                <div class="badge-text"><h5>Fresh Food</h5><p>100% organic</p></div>
+            </div>
+            <div class="badge">
+                <div class="badge-icon"><i class="fa-solid fa-cloud-sun"></i></div>
+                <div class="badge-text"><h5>24/7 Support</h5><p>Always here</p></div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="./assets/assets/breakfast.jpeg" alt="Delicious food"/>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="about-img">
+        <img src="./assets/assets/waffles.jpeg" alt="Waffles"/>
+        <div class="tag">Est. 2010</div>
+    </div>
+    <div class="about-content">
+        <p class="section-tag">About Us</p>
+        <h2 class="section-title">Welcome to Resto</h2>
+        <p class="section-text">Resto — where culinary excellence meets a warm and inviting atmosphere. We pride ourselves on offering a diverse menu that combines fresh, locally sourced ingredients with innovative cooking techniques. Whether you're here for a casual lunch, a romantic dinner, or a special celebration, our dedicated team is committed to providing you with an unforgettable dining experience.</p>
+        <div class="recipe-grid">
+            <div class="recipe-card">
+                <img src="./assets/assets/breakfast.jpeg" alt="Dish"/>
+                <p>Organic Beef</p>
+            </div>
+            <div class="recipe-card">
+                <img src="./assets/assets/breakfast.jpeg" alt="Dish"/>
+                <p>Organic Beef</p>
+            </div>
+            <div class="recipe-card">
+                <img src="./assets/assets/breakfast.jpeg" alt="Dish"/>
+                <p>Organic Beef</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SPECIALS -->
+<section class="specials" id="specials">
+    <div class="specials-header">
+        <p class="section-tag">Specialties</p>
+        <h2 class="section-title">Special Dishes</h2>
+    </div>
+
+    <div class="dish-row">
+        <div class="dish-info">
+            <div class="dish-num">01.</div>
+            <h2><span>Beef</span> Steak Sauce</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus sed nulla ab quos repudiandae quod tempore ratione nostrum veniam cumque. Saepe ducimus fugiat labore numquam asperiores.</p>
+            <div class="dish-price">$15.00</div>
+            <a href="#reservation"><button class="btn-primary">Book A Table</button></a>
+        </div>
+        <div class="dish-img">
+            <img src="./assets/assets/steak.jpeg" alt="Beef Steak"/>
+        </div>
+    </div>
+
+    <div class="dish-row reverse">
+        <div class="dish-info">
+            <div class="dish-num">02.</div>
+            <h2><span>Salmon</span> Zucchini</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus sed nulla ab quos repudiandae quod tempore ratione nostrum veniam cumque. Saepe ducimus fugiat labore numquam asperiores.</p>
+            <div class="dish-price">$12.00</div>
+            <a href="#reservation"><button class="btn-primary">Book A Table</button></a>
+        </div>
+        <div class="dish-img">
+            <img src="./assets/assets/bowl.jpeg" alt="Salmon"/>
+        </div>
+    </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+    <div class="menu-header">
+        <p class="section-tag">Our Menu</p>
+        <h2 class="section-title">What We Offer</h2>
+    </div>
+    <div class="menu-tabs">
+        <div class="tab active">Breakfast</div>
+        <div class="tab">Lunch</div>
+        <div class="tab">Dinner</div>
+    </div>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <img src="./assets/assets/omlet.jpeg" alt="Egg Sandwich"/>
+            <div class="menu-card-body">
+                <div><h4>Egg Sandwich</h4><p>Meat Ball, Mie</p></div>
+                <div class="menu-price">$30</div>
+            </div>
+        </div>
+        <div class="menu-card">
+            <img src="./assets/assets/omlet.jpeg" alt="Egg Sandwich"/>
+            <div class="menu-card-body">
+                <div><h4>Egg Sandwich</h4><p>Meat Ball, Mie</p></div>
+                <div class="menu-price">$30</div>
+            </div>
+        </div>
+        <div class="menu-card">
+            <img src="./assets/assets/omlet.jpeg" alt="Egg Sandwich"/>
+            <div class="menu-card-body">
+                <div><h4>Egg Sandwich</h4><p>Meat Ball, Mie</p></div>
+                <div class="menu-price">$30</div>
+            </div>
+        </div>
+        <div class="menu-card">
+            <img src="./assets/assets/omlet.jpeg" alt="Egg Sandwich"/>
+            <div class="menu-card-body">
+                <div><h4>Egg Sandwich</h4><p>Meat Ball, Mie</p></div>
+                <div class="menu-price">$30</div>
+            </div>
+        </div>
+        <div class="menu-card">
+            <img src="./assets/assets/omlet.jpeg" alt="Egg Sandwich"/>
+            <div class="menu-card-body">
+                <div><h4>Egg Sandwich</h4><p>Meat Ball, Mie</p></div>
+                <div class="menu-price">$30</div>
+            </div>
+        </div>
+        <div class="menu-card">
+            <img src="./assets/assets/omlet.jpeg" alt="Egg Sandwich"/>
+            <div class="menu-card-body">
+                <div><h4>Egg Sandwich</h4><p>Meat Ball, Mie</p></div>
+                <div class="menu-price">$30</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+    <div class="testimonial-inner">
+        <div class="quote">"</div>
+        <p>Excepture sint occaecat cupidatat non proident sunt in culpa mia qui official deserunt anime id est laborum. An unforgettable dining experience every single time.</p>
+        <h4>John Doe</h4>
+        <span>CEO of <i style="color:var(--red)">Get Templates</i></span>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+    <div class="team-header">
+        <p class="section-tag">Specialities</p>
+        <h2 class="section-title">Our Team</h2>
+    </div>
+    <div class="team-grid">
+        <div class="team-card">
+            <img src="./assets/assets/chef 2.jpeg" alt="Chef"/>
+            <div class="overlay"><h4>Chef Marco</h4><p>Head Chef</p></div>
+        </div>
+        <div class="team-card">
+            <img src="./assets/assets/chef 1.jpeg" alt="Chef"/>
+            <div class="overlay"><h4>Chef Anna</h4><p>Pastry Chef</p></div>
+        </div>
+        <div class="team-card">
+            <img src="./assets/assets/chef3.jpeg" alt="Chef"/>
+            <div class="overlay"><h4>Chef Ravi</h4><p>Sous Chef</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section" id="reservation">
+    <div class="booking-form">
+        <h2>Book <span>Now</span></h2>
+        <form>
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" placeholder="Your full name">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" placeholder="+1 000 000 0000">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date">
+                </div>
+                <div class="form-group">
+                    <label>Time</label>
+                    <input type="time">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Guests</label>
+                <select>
+                    <option>Select guests</option>
+                    <option>1 Person</option>
+                    <option>2 People</option>
+                    <option>3 People</option>
+                    <option>4+ People</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <input type="text" placeholder="Any special requests?">
+            </div>
+            <button type="submit" class="btn-primary">Send Reservation</button>
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <div class="footer-logo">RE<span>S</span>TO</div>
+            <p>Where culinary excellence meets a warm and inviting atmosphere. Come and savor the flavors that make Resto a beloved destination for food lovers.</p>
+        </div>
+        <div>
+            <h3>Open Hours</h3>
+            <ul class="hours-list">
+                <li>Monday</li><li>9:00–24:00</li>
+                <li>Tuesday</li><li>9:00–24:00</li>
+                <li>Wednesday</li><li>9:00–24:00</li>
+                <li>Thursday</li><li>9:00–24:00</li>
+                <li>Friday</li><li>9:00–02:00</li>
+                <li>Saturday</li><li>9:00–02:00</li>
+                <li>Sunday</li><li>Closed</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Newsletter</h3>
+            <p style="margin-bottom:20px">Subscribe for weekly specials and exclusive offers from our kitchen.</p>
+            <form class="footer-form">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit" class="btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="social-links">
+            <a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://twitter.com" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+            <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        <p class="copyright">Copyright 2024 All Rights Reserved · Design by <i>GetTemplates</i></p>
+    </div>
+</footer>
+
+<script>
+    function toggleMenu() {
+        document.getElementById('mobileMenu').classList.toggle('open');
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+        });
+    });
+
+    // Booking form
+    document.querySelector('.booking-form form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn = this.querySelector('button[type="submit"]');
+        btn.textContent = '✓ Reservation Sent!';
+        btn.style.background = '#2a9d5c';
+        setTimeout(() => { btn.textContent = 'Send Reservation'; btn.style.background = ''; this.reset(); }, 3000);
+    });
+
+    // Newsletter subscribe
+    document.querySelector('.footer-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn = this.querySelector('button');
+        btn.textContent = '✓ Subscribed!';
+        btn.style.background = '#2a9d5c';
+        setTimeout(() => { btn.textContent = 'Subscribe'; btn.style.background = ''; this.reset(); }, 3000);
+    });
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+        document.querySelectorAll('.nav-links li a').forEach(a => {
+            a.parentElement.classList.remove('active');
+            if (a.getAttribute('href') === '#' + current) a.parentElement.classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>
