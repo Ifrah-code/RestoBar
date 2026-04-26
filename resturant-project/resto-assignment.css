@@ -1,0 +1,694 @@
+*{
+  margin:0 ;  
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style-type: none;
+}
+.container{
+    width: 100%;
+}
+.block-one{
+    width: 100%;
+    height: 700px;
+    background-color:white;
+}    
+.options li{
+    display:inline;
+    padding:1%;
+  margin-left: 4%;
+  font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  color: grey;
+}
+#resto{
+    color: black;
+    font-family:'Times New Roman', Times, serif;
+    font-size:30px;
+    font-weight: 700;
+}
+#caret{
+    color: black;   
+}
+.nav i{
+    margin-top: 1%;
+    margin-left: 1%;
+    color: grey;
+}
+.details-a h1{
+   font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+   font-weight: 300;
+   color: rgb(59, 55, 55);
+   font-size:30px;
+   margin-left: 8%;
+   padding-top: 10%;
+}
+.details-a button{
+    background-color: red;
+    color: white;
+    border-color: red;
+    padding: 12px;
+    width: 40%;
+    border-radius: 20px;
+    font-weight: 800;
+    margin-left: 20px;
+    
+}
+.pv{
+    display:inline-block;
+    font-weight: 700;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-left: 5%;
+    padding-top: 20%;
+    
+}
+.logo i{
+    margin-left: 8%;
+    font-weight: 700;
+    padding-top: 20%;
+}
+.logo h4{
+    font-size: small;
+}
+.logo{
+    display:flex;
+}
+
+.first-line{
+    display: flex;
+}
+.main{
+    margin-left: 170px;
+    padding-top: 3%;
+    height:10px;
+}
+.main img{
+    width: 100%;
+}
+
+
+
+.second-block{
+    height: 900px;
+    background-color:rgb(253, 252, 252);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+     
+    
+}
+.waffles img{
+     max-width: 500%;
+     height: 500px;
+}
+.info{
+    margin-left: 38%;
+}
+#About{
+    color: red;
+}
+#para{
+    color: grey;
+}
+#welcome{
+    font-weight:600;
+    font-size: 20px;
+}
+#sr{
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+.recipie img{
+     width: 30%;
+     padding: 2%;
+}
+.recipie{
+    display: flex;
+}
+.name{
+    display: flex;
+    justify-content: space-between;
+    color: red;
+    font-weight: 540;
+    font-size: 22px;
+}
+.third-block{
+    width: 100%;
+    height: 1000px;
+    background-color: rgb(240, 236, 236);
+}
+#s{
+    color: red;
+    text-align: center;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-weight: 400;
+    padding-top: 10%;
+}
+#sd{
+    text-align: center;
+    font-size: 40px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-weight: 800;
+}
+.number-line{
+    display: flex;
+    align-items: center;
+}
+.line{
+    width: 20%;
+    color: rgba(0, 0, 0, 0.984);
+    font-weight: 900;
+}
+#one{
+    font-weight: 900;
+    font-size: 50px;
+}
+#red{
+    color: red;
+}
+.about-beef{
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif
+}
+#para-2{
+    color: grey;
+    font-size:40px;
+}
+#dollar{
+    color: black;
+    font-size: 40px;
+    font-weight: 700;
+}
+#booking{
+    background-color: red;
+    color: white;
+    border-radius: 30px;
+    padding: 15px;
+    border-color: red;
+    width: 20%;
+    font-weight: 700;
+    font-size: 25px;
+}
+.beef{
+    display: flex;
+}
+.steak-img img{ 
+   height: 700px;
+}
+.beef-2{
+    display: flex;
+}
+.bowl img{
+    height: 380px;
+}
+.about-korea{
+    margin-left: 50px;
+}
+.fourth-block{
+    background-color: rgb(249, 247, 250);
+    width: 100%;
+    height: 400px;
+    
+    
+}
+.display{
+    display: flex;
+}
+#special{
+    color: red;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+    padding-top: 8%;
+}
+#head{
+    text-align: center;
+    font-size: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 600;
+}
+#breakfast{
+    display:inline-block;
+    padding: 9%;
+    
+}
+.eat{
+    display: flex;
+}
+#menu{
+    color: grey;
+    margin-left:3%;
+}
+#img{
+    margin-left: 30%;
+    border-radius: 50%;
+    width: 80%;
+}
+#meat{
+    padding-top: 20px;
+    font-size: 14px;
+    margin-left: 20px;
+   
+}
+#egg{
+    font-size: 18px;
+    margin-left: 20px;
+}
+.dollar{
+   margin-left: 20px;
+   color: grey;
+   font-family:Verdana, Geneva, Tahoma, sans-serif;
+   
+}
+.dollar h4{
+    margin-top: 20px;
+}
+.bar{
+      display: flex;
+      justify-content: space-evenly;
+
+}
+#main-img{
+    background-image: url(../assets/assets/eggs.jpeg);
+    max-width: 100%;
+    height: 800px;
+    background-blend-mode:darken;
+    
+}
+.fifth-block h2{
+    color: white;
+    text-align: center;
+    padding-top: 19%;
+    font-size: 30px;
+    font-weight: 700;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+.fifth-block h1{
+ color: white;
+ text-align: center;
+ font-weight: 900;
+ font-size: 90px;
+}
+.fifth-block p{
+    color: white;
+    text-align: center;
+    font: size 30px;
+    font-weight: 500;
+    font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+#J{
+    padding-top: 7%;
+    color: rgb(3, 35, 3);
+}
+#ceo{
+    text-align: center;
+    color:white;
+}
+#ceo a{
+    color: red;
+}
+#sixth-block{
+    background-color: rgb(235, 225, 225);
+    width: 100%;
+    height: 500px;
+}
+#spe{
+    color: red;
+    text-align: center;
+    padding-top: 5%;
+}
+#team{
+    text-align: center;
+}
+#chef{
+    display:flex;
+   
+}
+.shift{
+    
+    height: 500px;
+    padding-left: 5%;
+}
+.seventh-block{
+    background-image: url(../assets/assets/girl\ 1.jpeg);
+    width: 100%;
+    height: 500px;
+    background-repeat: no-repeat;
+    position: relative;
+    display: inline-block;
+}
+.seventh-block form{
+    background-color: white;
+    width: 400px;
+    height: 400px;
+    margin-left: 80px;
+    margin-top: 50px;
+    
+}
+.seventh-block form h2{
+    text-align: center;
+}
+.form_content{
+    color:grey;
+    padding: 2px;
+    cursor:pointer;
+   
+}
+.input_group{
+    padding: 8px; 
+}
+.select{
+    color: grey;
+}
+.btn{
+    background-color: red;
+    color: white;
+    width:50%;
+    height: 40px;
+    border:1px solid red;
+    margin-left: 70px;
+    padding: 2%;
+    margin-top: 30px;
+    border-radius: 20px;
+}
+.eight-block{
+    height: 400px;
+}
+#grey{
+    color:rgb(96, 93, 93);
+    
+}
+.submit{
+    background-color: red;
+    color: white;
+    padding:1%;
+    width: 80%;
+    border: 1px solid red;
+    align-items: center;
+    cursor:grab;
+
+    
+}
+.content{
+    display: flex;
+   align-items: center;
+   margin-top: 80px;
+   justify-content: space-between;
+}
+.div{
+    display: flex;
+   
+}
+.footer span{
+   margin-left: 15px;
+   cursor: pointer;
+}
+.footer span:hover{
+    color:crimson;
+}
+#gt{
+    color:rgb(96, 93, 93);
+}
+#gt i{
+    color: red;
+}
+.footer{
+    display: flex;
+    padding-left: 30%;
+    margin-top: 30px;
+}
+
+@media(max-width:768px){
+    .newsletter{
+       margin-left: 20px;
+    }
+    #grey{
+        font-size: 14px;
+}
+.eight-block{
+    height: 300px;
+}
+    .seventh-block{
+        height: 300px;
+        background-size: cover;
+    }
+.options li{
+    margin-left:5%;
+    font-family: sans-serif;
+}
+#resto{
+    font-weight:700;
+    font-size:medium;
+}
+.details-a{
+    font-size: 10px;
+}
+.main img{
+    width: 100%;
+}
+.details-a button{
+    font-size: 12px;
+   
+}
+.block-one{
+    height: 500px;
+}
+.waffles img{
+    max-width: 100%;
+    height: 300px;
+}
+.waffles img{
+    max-width: 600%;
+    height: 400px;
+}
+}
+
+.info{
+    font-size:15px;
+}
+.second-block{
+    height: 600px;
+}
+.name{
+    font-size: 15px;
+}
+#sd{
+    font-size:20px ;
+}
+#one{
+    font-size: 30px;
+}
+#para-2{
+    font-size: small;
+}
+#dollar{
+    font-size:20px;
+}
+#booking{
+    padding: 10px;
+}
+
+.steak-img img{
+   
+    height: 350px;
+
+}
+#booking{
+    font-size: 9px;
+}
+.beef-2{
+    padding-top: 50px;
+}
+#head{
+    font-size: 20px;
+}
+#breakfast{
+    font-size: 15px;
+}
+.fourth-block{
+    height: 700px;
+    width: 100%;
+}
+#main-img{
+    max-width: 100%;
+    height: 600px;
+    background-size: cover;
+}
+.fifth-block h2{
+    font-size: 20px;
+}
+.fifth-block h1{
+    font-size: 70px;
+}
+.fifth-block p{
+    font-size: 20px;
+}
+.shift{
+    
+    height: 350px;
+    padding-left: 3%;
+}
+.seventh-block form{
+    margin-left:20px
+}
+.btn{
+    margin-left: 35px;
+}
+
+@media(max-width:428px){
+.options li{
+    margin-left: 2%;
+    font-size:10px;
+}
+#resto{
+    font-size: small;
+    font-weight:700;
+}
+.details-a h1{
+    font-size: 10px;
+}
+.details-a button{
+    font-size:6px;
+}
+.logo h4{
+    font-size: 7px;
+    padding: -2px;
+}
+.main img{
+    width: 100%;
+    margin-top: 10%;
+    height: 90px;
+  
+   
+}
+.footer{
+    font-size: 10px;
+    padding-left: 20%;
+}
+.details-a{
+    font: size 5px;
+}
+.details-a button{
+    width:30%;
+}
+.block-one{
+    height: 300px;
+}
+.waffles img{
+    max-width: 100%;
+    height: 300px;
+}
+.waffles img{
+    max-width: 500%;
+    height: 300px;
+}
+.info{
+    font-size:10px;
+}
+.second-block{
+    height: 500px;
+}
+.recipie img{
+    width: 30%;
+}
+.name{
+    padding: 3%;
+    font-size: 10px;
+}
+#sd{
+    font-size: 20px;
+}
+#one{
+    font-size: small;
+}
+.about-beef h2{
+    font-size: small;
+}
+#para-2{
+    font-size:10px;
+}
+#dollar{
+    font-size: small;
+}
+#booking{
+    font-size:10px;
+    padding: 2px;
+}
+.steak-img img{
+   
+    height: 200px;
+}
+#booking{
+    font-size: 7px;
+    font-weight: 600;
+}
+.bowl img{
+    height: 200px;
+   
+}
+.about-salman h2{
+    font-size: 15px;
+}
+#booking{
+    font-size: 5px;
+}
+.third-block{
+    height: 700px;
+}
+.beef-2{
+    padding-top: 50px;
+}
+#breakfast{
+    font-size: 8px;
+    font-weight: 600;
+}
+#meat{
+    font-size: 10px;
+}
+#egg{
+    font-size: 10px;
+}
+.dollar h4{
+    font-size: 8px;
+}
+.fourth-block{
+    height: 500px;
+}
+#main-img{
+    max-width:100%;
+    height: 400px;
+    background-size: cover;
+
+    
+}
+.fifth-block h2{
+    font-size: 10px;
+}
+.fifth-block h1{
+    font-size: 10px;
+}
+.fifth-block p{
+    font-size: 10px;
+}
+#ceo{
+    padding-top: 10%;
+    font-size: 10px;
+}
+.shift{
+    
+    height: 180px;
+    
+}
+#sixth-block{
+    height:400px
+}
+.seventh-block{
+    height: 200px;
+    background-size: cover;
+}
+.seventh-block form{
+    width: 200px;
+}
+#grey{
+    font-size: 9px;
+}
+.eight-block{
+    height: 250px;
+}
+}
